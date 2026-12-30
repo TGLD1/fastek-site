@@ -1,0 +1,8 @@
+Place ici les deux applications signées, avec exactement ces noms :
+
+  FastNotea.apk        (+ FastNotea.apk.sha256, facultatif)
+  NoteaTrick.apk       (+ NoteaTrick.apk.sha256, facultatif)
+
+Les fichiers .sha256 sont fournis avec les builds de GitHub Actions ; avec eux, la page
+affiche le lien « Somme de contrôle SHA-256 ». Tant qu'un APK est absent, sa page affiche
+« Bientôt disponible ».

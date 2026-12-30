@@ -1,0 +1,21 @@
+name: Publier le site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier les APK
+        run: |
+          test -f assets/FastNotea.apk
+          test -f assets/NoteaTrick.apk
+          cd assets
+          for f in *.apk; do sha256sum "$f" > "$f.sha256"; done
+      - name: Publier sur Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli@17 deploy --prod --dir=.

@@ -1,0 +1,38 @@
+[build]
+  publish = "."
+  # Renseigne l'adresse du site (variable URL fournie par Netlify, domaine personnalisé compris) et le code des statistiques
+  # (variable GOATCOUNTER_CODE, facultative) dans les pages, le plan du site, robots.txt et le script commun.
+  command = "sed -i \"s|__SITE_URL__|$URL|g;s|__GOATCOUNTER__|$GOATCOUNTER_CODE|g\" index.html */*.html sitemap.xml robots.txt site.js"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Les applications : téléchargement direct, jamais indexées, toujours la dernière version
+[[headers]]
+  for = "/assets/*.apk"
+  [headers.values]
+    Content-Type = "application/vnd.android.package-archive"
+    Content-Disposition = "attachment"
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/assets/*.sha256"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
